@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Marketplace - Señoras y Señores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2b38c6 0%, #3b4cca 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px;
+            color: #222;
+        }
+
+        /* BARRA SUPERIOR */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Bandera de Japón / Ícono superior izquierdo */
+        .bandera-box {
+            width: 90px;
+            height: 60px;
+            background: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .circulo-rojo {
+            width: 32px;
+            height: 32px;
+            background: #e62e2d;
+            border-radius: 50%;
+        }
+
+        /* Cartel amarillo principal */
+        .banner-amarillo {
+            background: #ffe600;
+            color: #111;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            border: 2px solid #e5ce00;
+        }
+
+        /* 3 Etiquetas / Botones superiores derechos */
+        .nav-botones {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: #ffffff;
+            color: #222;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border-bottom: 3px solid #2ecc71;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+
+        /* CONTENIDO PRINCIPAL (2 COLUMNAS) */
+        .main-container {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+            margin: auto 0;
+        }
+
+        /* COLUMNA IZQUIERDA: ROMBO FACEBOOK MARKETPLACE */
+        .logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .rombo {
+            width: 320px;
+            height: 320px;
+            background: #0d0d0d;
+            transform: rotate(45deg);
+            border-radius: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+            border: 3px solid #222;
+            position: relative;
+        }
+
+        /* Contenedor interno enderezado (-45deg) */
+        .rombo-contenido {
+            transform: rotate(-45deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .texto-rombo {
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 22px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .texto-arriba {
+            margin-bottom: 14px;
+        }
+
+        .texto-abajo {
+            margin-top: 14px;
+        }
+
+        /* Círculos concéntricos del centro */
+        .circulo-exterior {
+            width: 130px;
+            height: 130px;
+            background: #3b4cca;
+            border: 4px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(59, 76, 202, 0.6);
+        }
+
+        .circulo-interior {
+            width: 72px;
+            height: 72px;
+            background: #0d0d0d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letra-f {
+            color: #1890ff;
+            font-size: 46px;
+            font-weight: 900;
+            font-family: Arial, sans-serif;
+        }
+
+        /* COLUMNA DERECHA: TARJETA DE BIENVENIDA */
+        .tarjeta-info {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            line-height: 1.65;
+        }
+
+        .tarjeta-info h2 {
+            color: #1877f2;
+            font-size: 20px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+            letter-spacing: 0.5px;
+        }
+
+        .tarjeta-info p {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .etiquetas-destacadas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .badge {
+            background: #eef3ff;
+            color: #2b38c6;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+        @media (max-width: 850px) {
+            header {
+                justify-content: center;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .rombo {
+                width: 260px;
+                height: 260px;
+            }
+            .texto-rombo {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO SUPERIOR -->
+    <header>
+        <!-- Bandera -->
+        <div class="bandera-box" title="Ubicación">
+            <div class="circulo-rojo"></div>
+        </div>
+
+        <!-- Título Amarillo -->
+        <div class="banner-amarillo">
+            FACEBOOK PARA SEÑORAS Y SEÑORES DE 99 AÑOS YUPIII
+        </div>
+
+        <!-- Botones / Datos de la derecha -->
+        <div class="nav-botones">
+            <div class="nav-item">🛒 Compra y venta</div>
+            <div class="nav-item">👋 Bienvenido</div>
+            <div class="nav-item">📞 67523853</div>
+        </div>
+    </header>
+
+    <!-- CUERPO PRINCIPAL -->
+    <main class="main-container">
+        
+        <!-- IZQUIERDA: ROMBO CENTRAL -->
+        <div class="logo-wrapper">
+            <div class="rombo">
+                <div class="rombo-contenido">
+                    <div class="texto-rombo texto-arriba">FACEBOOK</div>
+                    <div class="circulo-exterior">
+                        <div class="circulo-interior">
+                            <span class="letra-f">F</span>
+                        </div>
+                    </div>
+                    <div class="texto-rombo texto-abajo">MARKETPLACE</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DERECHA: TARJETA INFORMATIVA -->
+        <section class="tarjeta-info">
+            <h2>TÍTULO FACEBOOK MARKETPLACE</h2>
+            <p>
+                Bienvenido a <strong>FACEBOOK</strong>. Nuestros servicios consisten en la compra y venta de objetos a medio uso y nuevos. Contamos también con el servicio de <strong>Messenger</strong> para poder hablar con tus contactos.
+            </p>
+            <p>
+                Contamos con publicaciones de <strong>Vegetta777</strong> y <strong>Jaicraft457</strong>, quienes son los patrocinadores oficiales de <em>Adidas, Nike y Kike</em>.
+            </p>
+            <p>
+                Nuestra compra y venta se basa en la exportación de muebles, casas, sillas, teles e inmuebles, y favorecemos a nuestros usuarios jugadores de <strong>Candy Crush</strong> y mayores de 70 años por política de la aplicación de FACEBOOK.
+            </p>
+
+            <div class="etiquetas-destacadas">
+                <span class="badge">🛋️ Muebles e Inmuebles</span>
+                <span class="badge">🍬 Club Candy Crush</span>
+                <span class="badge">👴 VIP +70 Años</span>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
